@@ -1,0 +1,25 @@
+<div class="dashboard">
+  <div class="dashboard-header">
+    <h2>Dashboard</h2>
+    <a routerLink="/leads/new" class="btn btn-primary">+ New Lead</a>
+  </div>
+
+  @if (loading) {
+    <div class="loading-state">
+      <p>Loading dashboard…</p>
+    </div>
+  } @else {
+    <div class="kpi-grid">
+      <div class="kpi-card kpi-card--total">
+        <span class="kpi-value">{{ totalLeads }}</span>
+        <span class="kpi-label">Total Leads</span>
+      </div>
+      @for (card of statusCards; track card.label) {
+        <div class="kpi-card" [class]="'kpi-card--' + card.cssClass">
+          <span class="kpi-value">{{ card.count }}</span>
+          <span class="kpi-label">{{ card.label }}</span>
+        </div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,47 @@
+.app-header {
+  background-color: white;
+  border-bottom: 1px solid var(--color-neutral-200);
+  padding: var(--spacing-sm) 0;
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-link {
+  color: var(--color-primary-dark);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--color-primary);
+  }
+}
+
+.main-nav {
+  display: flex;
+  gap: var(--spacing-md);
+
+  a {
+    color: var(--color-neutral-500);
+    text-decoration: none;
+    font-weight: 500;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: var(--color-neutral-900);
+      background-color: var(--color-neutral-100);
+    }
+
+    &.active {
+      color: var(--color-primary);
+      background-color: var(--color-neutral-100);
+    }
+  }
+}

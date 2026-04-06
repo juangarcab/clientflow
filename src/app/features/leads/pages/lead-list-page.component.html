@@ -1,0 +1,69 @@
+<div class="lead-list">
+  <div class="list-header">
+    <h2>Leads</h2>
+    <a routerLink="/leads/new" class="btn btn-primary">+ New Lead</a>
+  </div>
+
+  <app-lead-search-bar
+    [searchTerm]="searchTerm"
+    [selectedStatus]="selectedStatus"
+    (searchTermChange)="onSearchChange($event)"
+    (selectedStatusChange)="onStatusChange($event)"
+  ></app-lead-search-bar>
+
+  @if (loading) {
+    <div class="loading-state">
+      <p>Loading leads…</p>
+    </div>
+  } @else if (filteredLeads.length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon">🔍</div>
+      <h3>No leads found</h3>
+      <p>Try adjusting your search or filter criteria.</p>
+    </div>
+  } @else {
+    <!-- Desktop table -->
+    <div class="table-wrapper">
+      <table class="leads-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Company</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Created</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (lead of filteredLeads; track lead.id) {
+            <tr>
+              <td>
+                <a [routerLink]="['/leads', lead.id]" class="lead-link">{{ lead.fullName }}</a>
+              </td>
+              <td>{{ lead.company }}</td>
+              <td>{{ lead.email }}</td>
+              <td><app-lead-status-badge [status]="lead.status"></app-lead-status-badge></td>
+              <td class="date-cell">{{ lead.createdAt.toLocaleDateString() }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Mobile cards -->
+    <div class="cards-wrapper">
+      @for (lead of filteredLeads; track lead.id) {
+        <a [routerLink]="['/leads', lead.id]" class="lead-card">
+          <div class="lead-card-header">
+            <span class="lead-card-name">{{ lead.fullName }}</span>
+            <app-lead-status-badge [status]="lead.status"></app-lead-status-badge>
+          </div>
+          <div class="lead-card-body">
+            <span class="lead-card-company">{{ lead.company }}</span>
+            <span class="lead-card-email">{{ lead.email }}</span>
+          </div>
+        </a>
+      }
+    </div>
+  }
+</div>

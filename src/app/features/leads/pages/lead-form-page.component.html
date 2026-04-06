@@ -1,0 +1,97 @@
+@if (loading) {
+  <div class="loading-state">
+    <p>Loading…</p>
+  </div>
+} @else if (notFound) {
+  <div class="empty-state">
+    <div class="empty-icon">😕</div>
+    <h3>Lead not found</h3>
+    <p>The lead you are trying to edit does not exist or has been removed.</p>
+    <a routerLink="/leads" class="btn btn-secondary">← Back to Leads</a>
+  </div>
+} @else {
+  <div class="form-page">
+    <div class="form-header">
+      <div class="form-header-left">
+        <a [routerLink]="cancelRoute" class="back-link">← Back</a>
+        <h2>{{ pageTitle }}</h2>
+      </div>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSave()" class="form-card" novalidate>
+      <div class="form-section">
+        <h3 class="section-title">Contact Information</h3>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="fullName">Full Name <span class="required">*</span></label>
+            <input id="fullName" type="text" formControlName="fullName" placeholder="Enter full name" />
+            @if (hasError('fullName', 'required')) {
+              <span class="error-msg">Full name is required.</span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="company">Company <span class="required">*</span></label>
+            <input id="company" type="text" formControlName="company" placeholder="Enter company name" />
+            @if (hasError('company', 'required')) {
+              <span class="error-msg">Company is required.</span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="email">Email <span class="required">*</span></label>
+            <input id="email" type="email" formControlName="email" placeholder="Enter email address" />
+            @if (hasError('email', 'required')) {
+              <span class="error-msg">Email is required.</span>
+            }
+            @if (hasError('email', 'email')) {
+              <span class="error-msg">Enter a valid email address.</span>
+            }
+          </div>
+
+          <div class="form-field">
+            <label for="phone">Phone</label>
+            <input id="phone" type="tel" formControlName="phone" placeholder="Enter phone number" />
+          </div>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="form-section">
+        <h3 class="section-title">Status</h3>
+        <div class="form-field form-field--narrow">
+          <label for="status">Status <span class="required">*</span></label>
+          <select id="status" formControlName="status">
+            @for (s of statuses; track s) {
+              <option [value]="s">{{ s }}</option>
+            }
+          </select>
+          @if (hasError('status', 'required')) {
+            <span class="error-msg">Status is required.</span>
+          }
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="form-section">
+        <h3 class="section-title">Notes</h3>
+        <div class="form-field">
+          <label for="notes">Notes</label>
+          <textarea id="notes" formControlName="notes" rows="4" placeholder="Add any notes about this lead…"></textarea>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="form.invalid || saving">
+          {{ saving ? 'Saving…' : 'Save Lead' }}
+        </button>
+        <a [routerLink]="cancelRoute" class="btn btn-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+}

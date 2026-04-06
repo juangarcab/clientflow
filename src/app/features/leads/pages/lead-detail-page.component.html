@@ -1,0 +1,79 @@
+@if (loading) {
+  <div class="loading-state">
+    <p>Loading lead…</p>
+  </div>
+} @else if (notFound) {
+  <div class="empty-state">
+    <div class="empty-icon">😕</div>
+    <h3>Lead not found</h3>
+    <p>The lead you are looking for does not exist or has been removed.</p>
+    <a routerLink="/leads" class="btn btn-secondary">← Back to Leads</a>
+  </div>
+} @else if (lead) {
+  <div class="detail-page">
+    <div class="detail-header">
+      <div class="detail-header-left">
+        <a routerLink="/leads" class="back-link">← Back to Leads</a>
+        <h2>{{ lead.fullName }}</h2>
+      </div>
+      <a [routerLink]="['/leads', lead.id, 'edit']" class="btn btn-primary">Edit Lead</a>
+    </div>
+
+    <div class="detail-card">
+      <div class="detail-section">
+        <h3 class="section-title">Contact Information</h3>
+        <div class="fields-grid">
+          <div class="field">
+            <span class="field-label">Full Name</span>
+            <span class="field-value">{{ lead.fullName }}</span>
+          </div>
+          <div class="field">
+            <span class="field-label">Company</span>
+            <span class="field-value">{{ lead.company }}</span>
+          </div>
+          <div class="field">
+            <span class="field-label">Email</span>
+            <span class="field-value">
+              <a [href]="'mailto:' + lead.email" class="email-link">{{ lead.email }}</a>
+            </span>
+          </div>
+          <div class="field">
+            <span class="field-label">Phone</span>
+            <span class="field-value">{{ lead.phone }}</span>
+          </div>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="detail-section">
+        <h3 class="section-title">Status</h3>
+        <app-lead-status-badge [status]="lead.status"></app-lead-status-badge>
+      </div>
+
+      @if (lead.notes) {
+        <hr class="divider" />
+        <div class="detail-section">
+          <h3 class="section-title">Notes</h3>
+          <p class="notes-content">{{ lead.notes }}</p>
+        </div>
+      }
+
+      <hr class="divider" />
+
+      <div class="detail-section">
+        <h3 class="section-title">Dates</h3>
+        <div class="fields-grid">
+          <div class="field">
+            <span class="field-label">Created</span>
+            <span class="field-value">{{ lead.createdAt | date:'medium' }}</span>
+          </div>
+          <div class="field">
+            <span class="field-label">Last Updated</span>
+            <span class="field-value">{{ lead.updatedAt | date:'medium' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+}

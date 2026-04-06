@@ -1,0 +1,105 @@
+// ── Header ──
+.detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-lg);
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+
+  @media (max-width: 480px) {
+    flex-direction: column;
+    align-items: stretch;
+    
+    .btn {
+      width: 100%;
+    }
+  }
+}
+
+.detail-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.back-link {
+  color: var(--color-neutral-500);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--color-primary);
+  }
+}
+
+// ── Card ──
+.detail-card {
+  background-color: white;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: var(--spacing-lg);
+}
+
+.detail-section {
+  padding: var(--spacing-sm) 0;
+}
+
+.section-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-neutral-500);
+  margin-bottom: var(--spacing-sm);
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--color-neutral-200);
+  margin: var(--spacing-sm) 0;
+}
+
+// ── Fields grid ──
+.fields-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.field-label {
+  font-size: 0.75rem;
+  color: var(--color-neutral-500);
+  font-weight: 500;
+}
+
+.field-value {
+  font-size: 0.95rem;
+  color: var(--color-neutral-900);
+}
+
+.email-link {
+  color: var(--color-primary);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// ── Notes ──
+.notes-content {
+  font-size: 0.9rem;
+  color: var(--color-neutral-800);
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+

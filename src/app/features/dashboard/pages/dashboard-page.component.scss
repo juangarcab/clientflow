@@ -1,0 +1,80 @@
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-xl);
+  gap: var(--spacing-md);
+
+  @media (max-width: 480px) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.kpi-card {
+  background-color: white;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+  border-top: 3px solid transparent;
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+  }
+}
+
+.kpi-value {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.kpi-label {
+  font-size: 0.8rem;
+  color: var(--color-neutral-500);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.kpi-card--total {
+  border-top-color: var(--color-neutral-800);
+  .kpi-value { color: var(--color-neutral-800); }
+}
+
+.kpi-card--new {
+  border-top-color: #3b82f6;
+  .kpi-value { color: #1e40af; }
+}
+
+.kpi-card--contacted {
+  border-top-color: #f59e0b;
+  .kpi-value { color: #92400e; }
+}
+
+.kpi-card--qualified {
+  border-top-color: #8b5cf6;
+  .kpi-value { color: #5b21b6; }
+}
+
+.kpi-card--won {
+  border-top-color: #10b981;
+  .kpi-value { color: #065f46; }
+}
+
+.kpi-card--lost {
+  border-top-color: #ef4444;
+  .kpi-value { color: #991b1b; }
+}
+
